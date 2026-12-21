@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block titulo %}Minicursos{% endblock %}
+
+{% block conteudo %}
+
+  <h2>Cadastrar minicurso</h2>
+
+  <form method="post">
+    <input name="titulo" placeholder="Título" required>
+    <input name="carga_horaria" placeholder="Carga horária">
+    <input name="inscritos" placeholder="Inscritos">
+    <button type="submit">Cadastrar</button>
+  </form>
+
+  <h2>Minicursos</h2>
+
+  <div class="assincrono">
+    <button id="atualizar" type="button">atualizar lista</button>
+    <p class="aviso-js" id="aviso-js"></p>
+  </div>
+
+  <!-- ===== ITEM 2 =====================================================
+       Acima da lista, exiba:
+         - havendo registros, a contagem, no formato:  N registro(s).
+         - nao havendo nenhum, a frase:  Nenhum minicurso cadastrado.
+       ================================================================== -->
+
+  {% if minicursos|length > 0 %}
+    <p id="contagem">{{ minicursos|length }} registro(s).</p>
+  {% else %}
+    <p id="contagem">Nenhum minicurso cadastrado.</p>
+  {% endif %}
+
+  <ul id="lista">
+    {% for item in minicursos %}
+      <li>
+        <strong>{{ item.titulo }}</strong>
+        — {{ item.carga_horaria }}
+        — {{ item.inscritos }}
+
+        <a href="{{ url_for('minicurso.editar', id=item.id) }}">editar</a>
+
+        <form method="post" action="{{ url_for('minicurso.excluir', id=item.id) }}">
+          <button type="submit">excluir</button>
+        </form>
+      </li>
+    {% endfor %}
+  </ul>
+
+  <p class="escopos">
+    Aberturas nesta sessão: <strong id="contador">{{ session["aberturas"] }}</strong>
+  </p>
+
+{% endblock %}
