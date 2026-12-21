@@ -57,6 +57,12 @@ def editar(id):
 @minicurso_bp.route("/excluir/<int:id>", methods=["POST"])
 def excluir(id):
     minicurso = MinicursoDAO.buscar_por_id(id)
+    if minicurso is None:
+        abort(404)
+
+    if session.get("usuario_papel") != "coordenacao":
+        abort(403)
+
     MinicursoDAO.excluir(minicurso)
     flash("Minicurso excluido.")
     return redirect(url_for("minicurso.index"))
