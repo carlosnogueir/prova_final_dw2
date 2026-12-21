@@ -3,6 +3,7 @@
 #   Metodo   Endereco                 O que faz       Sucesso   Recusas
 #   GET      /api/minicursos            lista todos     200       401
 #   GET      /api/minicursos/<id>       devolve um      200       401 404   <- ITEM 7
+#   DELETE   /api/minicursos/<id>       remove          204       401 404   <- ITEM 9
 #
 # Toda recusa tem o mesmo formato: {"erro": "mensagem"}.
 
@@ -37,4 +38,14 @@ def buscar(id):
         return jsonify({"erro": "Minicurso nao encontrado."}), 404
 
     return jsonify(minicurso.para_dicionario())
-# =====================================================================
+
+
+# ===== ITEM 9 ========================================================
+@api_bp.route("/minicursos/<int:id>", methods=["DELETE"])
+def excluir(id):
+    minicurso = MinicursoDAO.buscar_por_id(id)
+    if minicurso is None:
+        return jsonify({"erro": "Minicurso nao encontrado."}), 404
+
+    MinicursoDAO.excluir(minicurso)
+    return "", 204
