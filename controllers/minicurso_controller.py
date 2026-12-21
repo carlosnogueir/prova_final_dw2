@@ -40,6 +40,16 @@ def index():
 def editar(id):
     minicurso = MinicursoDAO.buscar_por_id(id)
 
+    if request.method == "POST":
+        MinicursoDAO.atualizar(
+            minicurso,
+            request.form["titulo"],
+            request.form["carga_horaria"],
+            request.form["inscritos"]
+        )
+        flash("Minicurso atualizado.")
+        return redirect(url_for("minicurso.index"))
+
     return render_template("editar.html", minicurso=minicurso)
 
 
