@@ -1,0 +1,148 @@
+/* Folha de estilo - Prova Pratica Individual de DW2.
+   Arquivos desta pasta sao servidos COMO ESTAO: o servidor nao os monta,
+   apenas os entrega. Por isso nao ha marcacoes de template aqui. */
+
+body {
+  font-family: Segoe UI, Arial, sans-serif;
+  color: #3b4046;
+  background-color: #f7f8fa;
+  margin: 0;
+}
+
+header {
+  background-color: #004a8b;
+  color: #ffffff;
+  padding: 16px 32px;
+}
+
+header h1 {
+  margin: 0 0 6px 0;
+  font-size: 22px;
+}
+
+header a {
+  color: #ffffff;
+  font-size: 14px;
+}
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 32px;
+}
+
+h2 {
+  color: #004a8b;
+  font-size: 18px;
+  margin-top: 28px;
+}
+
+/* Mensagem de feedback (flash) */
+.aviso {
+  background-color: #eef3fa;
+  border-left: 4px solid #f47210;
+  padding: 10px 14px;
+  margin: 0 0 16px 0;
+}
+
+.contagem {
+  color: #6c757d;
+  font-size: 14px;
+}
+
+input, button {
+  font-size: 14px;
+  padding: 6px 8px;
+  margin-right: 6px;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  background-color: #ffffff;
+  border: 1px solid #c7d6ea;
+  border-radius: 4px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+}
+
+/* O formulario de exclusao fica na mesma linha do item */
+li form {
+  display: inline;
+}
+
+footer {
+  color: #6c757d;
+  font-size: 13px;
+  text-align: center;
+  padding: 24px;
+}
+
+/* Saudacao e botao sair, no cabecalho */
+.saudacao {
+  margin: 8px 0 0 0;
+  font-size: 14px;
+}
+
+.saudacao form {
+  display: inline;
+}
+
+header nav a {
+  margin-right: 12px;
+}
+
+/* Rodape com os contadores dos tres escopos */
+.escopos {
+  border-top: 1px solid #c7d6ea;
+  color: #6c757d;
+  font-size: 13px;
+  margin-top: 24px;
+  padding-top: 12px;
+}
+
+/* Formularios de entrada e cadastro */
+.formulario label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.formulario input {
+  display: block;
+  width: 260px;
+  margin-top: 3px;
+}
+
+/* Aviso escrito pelo JavaScript, antes do envio */
+.erro {
+  color: #ae0f0b;
+  font-size: 13px;
+  min-height: 18px;
+  margin: 4px 0;
+}
+
+/* ---- Requisicoes assincronas ---- */
+
+/* Barra da interacao assincrona: o botao que pede a lista por fetch */
+.assincrono {
+  background-color: #ffffff;
+  border: 1px dashed #f47210;
+  border-radius: 4px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+/* Mensagem escrita pelo JavaScript DEPOIS da resposta do servidor.
+   Diferente do .aviso (flash), que viaja dentro de uma pagina nova:
+   esta e escrita aqui, sem recarregar nada. */
+.aviso-js {
+  color: #004a8b;
+  font-size: 13px;
+  min-height: 18px;
+  margin: 6px 0 0 0;
+}

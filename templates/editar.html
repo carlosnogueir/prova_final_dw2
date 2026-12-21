@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block titulo %}Editar minicurso{% endblock %}
+
+{% block conteudo %}
+
+  <h2>Editar minicurso</h2>
+
+  <form method="post">
+    <input name="titulo" value="{{ minicurso.titulo }}" required>
+    <input name="carga_horaria" value="{{ minicurso.carga_horaria }}">
+    <input name="inscritos" value="{{ minicurso.inscritos }}">
+    <button type="submit">Salvar</button>
+  </form>
+
+  <p><a href="{{ url_for('minicurso.index') }}">Cancelar</a></p>
+
+{% endblock %}
